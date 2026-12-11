@@ -32,3 +32,9 @@ contact reference:
 preserves the incoming `:authenticated` claim; a contact name is not proof of
 identity. Look up the contact by id for its title and weight. An unmatched
 handle remains unchanged. The identifier does no I/O while identifying.
+
+When a contact is matched, the turn and its user message in the transcript
+carry that contact as `:from`, so the transcript shows the contact's name and
+the crew reads the message labelled with that name (for example,
+`Cordelia Vane: Leave harbor`). The original message content stays unchanged
+in the transcript; the name is added only when building the crew's prompt.

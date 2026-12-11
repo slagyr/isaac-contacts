@@ -131,7 +131,6 @@ Feature: Contacts — a handle becomes the contact it belongs to
       | (?m)^from\.id: cordelia$  |
       | from.authenticated: false |
 
-  @wip
   Scenario: a contact's message is stored under the contact, and the crew reads it under the contact's name
     Who said what (isaac-k841): the user message carries the turn's :from as
     stored, so a handle a contact lists reaches the transcript and the crew
