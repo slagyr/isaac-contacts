@@ -130,3 +130,28 @@ Feature: Contacts — a handle becomes the contact it belongs to
       | from.kind: contact        |
       | (?m)^from\.id: cordelia$  |
       | from.authenticated: false |
+
+  @wip
+  Scenario: a contact's message is stored under the contact, and the crew reads it under the contact's name
+    Who said what (isaac-k841): the user message carries the turn's :from as
+    stored, so a handle a contact lists reaches the transcript and the crew
+    as that contact.
+    Given the following model responses are queued:
+      | type | content      | model |
+      | text | Setting sail | echo  |
+    When a turn is submitted with:
+      | key                | value        |
+      | id                 | tide-9       |
+      | input              | Leave harbor |
+      | session            | harbor       |
+      | from.kind          | handle       |
+      | from.comm          | logbook      |
+      | from.id            | cordelia-7   |
+      | from.authenticated | true         |
+    And the turn queue ticks at "2026-03-01T18:00:00"
+    Then session "harbor" has transcript matching:
+      | type    | message.role | message.content | message.from.kind | message.from.id | message.from.name |
+      | message | user         | Leave harbor    | contact           | cordelia        | Cordelia Vane     |
+    And the last LLM request matches:
+      | key                  | value                       |
+      | messages[-1].content | Cordelia Vane: Leave harbor |
